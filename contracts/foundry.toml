@@ -1,0 +1,17 @@
+[profile.default]
+src = "src"
+out = "out"
+libs = ["lib"]
+solc_version = "0.8.24"
+# QIE runs a Cosmos-SDK EVM. "paris" avoids PUSH0/MCOPY opcodes that older EVM modules reject.
+evm_version = "paris"
+optimizer = true
+optimizer_runs = 500
+via_ir = false
+
+[rpc_endpoints]
+qie = "https://mainnet.qie.digital/api/eth-rpc"
+qie_testnet = "https://rpc1testnet.qie.digital"
+
+[fmt]
+line_length = 110
