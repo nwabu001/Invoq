@@ -6,7 +6,7 @@ You need:
 
 - A wallet holding a small amount of **QIE** for gas (mainnet, chain 1990)
 - [Foundry](https://book.getfoundry.sh/) (`forge`, `cast`)
-- Node 18+ and a free [Vercel](https://vercel.com) account (or Netlify)
+- Node 18+ and a free [Cloudflare](https://dash.cloudflare.com) account (Vercel or Netlify also work)
 - A GitHub account
 
 > Never paste your private key into chat, code or a committed file. The steps below keep it in Foundry's encrypted keystore.
@@ -69,13 +69,25 @@ If the API path differs, use the explorer's **Verify & Publish** page with these
 
 ## 5. Deploy the web app
 
+The site is hosted on **Cloudflare Pages**, connected to this GitHub repository, so every push to `main` redeploys automatically.
+
 1. Push this repository to GitHub (see below).
-2. In Vercel, choose **New Project**, import the repo, and set **Root Directory** to `app`.
-3. Add these environment variables:
+2. In the Cloudflare dashboard, go to **Workers & Pages → Create → Pages → Connect to Git** and pick the repo.
+3. Build settings:
+   - Framework preset: `Vite` (or None)
+   - Build command: `npm run build`
+   - Build output directory: `dist`
+   - Root directory: `app`
+4. Environment variables (Production):
    - `VITE_CHAIN` = `mainnet`
    - `VITE_INVOQ_ADDRESS` = `<ADDRESS from step 3>`
+   - `NODE_VERSION` = `20`
    - QUSDC (`0x3F43DA82eC9A4f5285F10FaF1F26EcA7319E5DA5`, 6 decimals) is built in, so no token setting is needed. `VITE_TOKENS` only adds extra tokens.
-4. Deploy. `vercel.json` already rewrites deep links such as `/i/42` to the SPA.
+5. Save and deploy. Deep links such as `/i/42` work because Cloudflare Pages serves `index.html` for unknown paths when the site has no `404.html`.
+
+Changing an environment variable later (for example, adding the contract address) needs a new deployment: **Deployments → … → Retry deployment**, or push any commit.
+
+Vercel also works: import the repo with **Root Directory** `app` and the same variables. `vercel.json` handles deep links there.
 
 ## 6. Push to GitHub
 
@@ -104,7 +116,7 @@ These real transactions are also your first traction data.
 
 - Track: **Commerce & Real World**
 - GitHub repository URL
-- Live demo URL (from Vercel)
+- Live demo URL (from Cloudflare Pages, `*.pages.dev`)
 - Mainnet contract address (verified)
 
 See [SUBMISSION.md](SUBMISSION.md) for ready-to-paste copy.

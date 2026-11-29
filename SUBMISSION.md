@@ -7,7 +7,7 @@
 **Fill in:**
 
 - GitHub: `https://github.com/<you>/invoq`
-- Live app: `https://<your-app>.vercel.app`
+- Live app: `https://<your-app>.pages.dev`
 - Mainnet contract: `0x…` (verified on mainnet.qie.digital)
 
 ---
