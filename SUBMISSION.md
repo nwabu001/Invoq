@@ -6,8 +6,8 @@
 
 **Fill in:**
 
-- GitHub: `https://github.com/<you>/invoq`
-- Live app: `https://<your-app>.pages.dev`
+- GitHub: https://github.com/nwabu001/Invoq
+- Live app: https://invoq.pages.dev
 - Mainnet contract: `0x…` (verified on mainnet.qie.digital)
 
 ---

@@ -87,6 +87,15 @@ The site is hosted on **Cloudflare Pages**, connected to this GitHub repository,
 
 Changing an environment variable later (for example, adding the contract address) needs a new deployment: **Deployments → … → Retry deployment**, or push any commit.
 
+**Live site:** https://invoq.pages.dev (Cloudflare Pages project `invoq`, uploaded with Wrangler).
+
+To redeploy after a change, for example once the contract address is known (PowerShell, inside `app`):
+
+```powershell
+$env:VITE_CHAIN="mainnet"; $env:VITE_INVOQ_ADDRESS="0xYourContract"; npm run build
+npx wrangler@3.99.0 pages deploy dist --project-name invoq --branch main
+```
+
 Vercel also works: import the repo with **Root Directory** `app` and the same variables. `vercel.json` handles deep links there.
 
 ## 6. Push to GitHub
